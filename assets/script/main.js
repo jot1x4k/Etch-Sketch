@@ -1,9 +1,21 @@
 const grid_container = document.createElement("div");
 const grid_section = document.querySelector(".grid-section");
 
+function getRandomBetween(min, max) {
+    return Math.random() * (max - min) + min;
+}
+
+function getRandomRgb() {
+    let n1 = getRandomBetween(0, 256);
+    let n2 = getRandomBetween(0, 256);
+    let n3 = getRandomBetween(0, 256);
+    const rgb = `rgb(${n1}, ${n2}, ${n3})`;
+    return rgb;
+}
+
 function handleHoverGridItem(event) {
     const element = event.currentTarget;
-    element.setAttribute("style", "background-color:red;");
+    element.setAttribute("style", `background-color:${getRandomRgb()};`);
 }
 
 function isValidSize(size) {
